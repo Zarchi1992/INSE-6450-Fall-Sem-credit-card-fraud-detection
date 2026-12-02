@@ -68,12 +68,6 @@ cd notebook
 python -m jupyterlab
 ```
 
-Use the installation command above with the current checkout. The root `requirements.txt` has an invalid `PyTorch 2.11.0` entry. Use `torch==2.11.0` if pinning to that reported version and it is available for your environment. Add `joblib`, `psutil`, and `kagglehub` to the requirements file for the corresponding notebook cells.
-
-Put `fraudTrain.csv` and `fraudTest.csv` alongside the notebooks. Launching from `notebook/` keeps the notebook working directory separate from the repository-root `data` file, which contains dataset links. The exploration notebook creates its own `data/processed/` under the working directory. Several notebooks also offer a KaggleHub download when the CSVs are missing.
-
-Start each notebook in a fresh kernel and run its cells in order. With local Jupyter, skip the cells that only mount Google Drive in the robustness and replay notebooks. The replay experiment uses models and arrays initialized in earlier cells of that notebook. The HITL notebook uses `DATA_DIR = "."`, `OUTPUT_DIR = "outputs"`, and `RUN_SEEDS = "42,43,44"` by default.
-
 ## Notebook pipeline
 
 | Stage | Notebook | What it does |
@@ -86,7 +80,6 @@ Start each notebook in a fresh kernel and run its cells in order. With local Jup
 | Milestone 4 | [Human-in-the-loop simulation](notebook/Milestone_4_Human_in_the_loop.ipynb) | Uses simulated analyst labels in the known-anomaly experiment and evaluates the updated ensemble. |
 
 ---
-
 
 
 ## Repository Structure
@@ -102,6 +95,10 @@ credit-card-fraud-detection-project/
 │   └── processed/               
 ├── notebooks/
 │   └── 01_data_exploration.ipynb
+│   └── 02_Model_training.ipynb
+│   └── 03_Robustness_test.ipynb
+│   └── 04_Experience_Replay.ipynb
+│   └── 04_Human_in_the_loop.ipynb
 └── outputs/
     └── figures/
         ├── class_distribution.png
@@ -117,9 +114,11 @@ credit-card-fraud-detection-project/
 
 ### Monitoring, active learning, and end-to-end demo
 
-The stress tests include temporal drift evaluation, and the replay notebook implements controlled drift and model adaptation. To reproduce the dedicated monitoring dashboard and the random-versus-margin active-learning experiment from the report, the corresponding source files and run steps need to be added to the repository.
+The stress tests include temporal drift evaluation, and the replay notebook implements controlled drift and model adaptation. 
 
-The separate classroom demo follows **load → score → detect drift → query a simulated analyst → update → validate**. It uses synthetic transactions to illustrate the workflow without a Sparkov download. Once `demo.py` and its dependencies are added to the repository, run `python demo.py` for the drift scenario and `python demo.py --stable` for the stable control. The demo's verified results are separate from the Sparkov experiments.
+The separate classroom demo follows **load → score → detect drift → query a simulated analyst → update → validate**. 
+
+Demo file can be checked under main branch --> fraud-alert-console.html.html
 
 ## Outputs
 
@@ -133,11 +132,11 @@ Paths below are relative to the working directory, which is `notebook/` for the 
 | `outputs/models/` | Saved checkpoints and model artifacts |
 | `outputs/question4/` | Replay before/after metrics, update efficiency, and trajectory plots |
 
-The repository already includes [the class distribution](output/class_distribution.png), [learning curves](output/learning_curves.png), [the test precision–recall curve](output/test_pr_curve.png), and [stress-test results](Stress%20tests/outputs/figures/stress_tests_summary.csv). The checked-in folder is `output/` (singular), while the notebooks generate `outputs/` (plural).
+The repository already includes [the class distribution](output/class_distribution.png), [learning curves](output/learning_curves.png), [the test precision–recall curve](output/test_pr_curve.png), and [stress-test results](Stress%20tests/outputs/figures/stress_tests_summary.csv).
 
 ## Reproducibility
 
-Use the original chronological data split, the seed settings recorded in each notebook, and the same Python and dependency versions when comparing runs. The exploration and baseline training notebooks use seed 42, the replay section uses seed 2026, and the HITL notebook defaults to seeds 42, 43, and 44. Record your environment alongside the results. Latency depends on hardware and batch size.
+Use the original chronological data split, the seed settings recorded in each notebook, and the same Python and dependency versions when comparing runs. The exploration and baseline training notebooks use seed 42, the replay section uses seed 2026, and the HITL notebook defaults to seeds 42, 43, and 44. Latency depends on hardware and batch size.
 
 ## Citation
 
