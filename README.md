@@ -5,6 +5,8 @@
 
 GitHub: [(https://github.com/Zarchi1992/INSE-6450-Fall-Sem-credit-card-fraud-detection)]
 
+Demo link: https://claude.ai/artifact/XepK5TFatAAQDLQXtpM2WH#queue-view
+
 ---
 
 ## Project Overview
