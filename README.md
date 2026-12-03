@@ -11,14 +11,9 @@ Demo link: https://claude.ai/artifact/XepK5TFatAAQDLQXtpM2WH#queue-view
 
 ## Project Overview
 
-This project develops an AI/ML-based system for detecting fraudulent credit card transactions. 
+This project uses an autoencoder to rank credit card transactions by reconstruction error so a fraud analyst can review the highest-scoring cases. Isolation Forest is the comparison model. The score is a measure of unusual behaviour. The binary label tracks the actual outcome and supports evaluation and simulated analyst feedback.
 
-The task is formulated as a **binary classification problem**:
-
-- `0` (`is_fraud = 0`) — legitimate transaction
-- `1` (`is_fraud = 1`) — fraudulent transaction
-
-The main challenge is **extreme class imbalance**: fraud makes up well under 1% of all transactions, so accuracy alone is misleading. Evaluation focuses on precision, recall, F1 and PR-AUC.
+Fraud is rare in this dataset, so the experiments emphasize average precision (reported as PR-AUC), precision, F1, and Recall@1%. Recall@1% measures fraud caught in the highest-scoring 1% of transactions. The alert rate at the fixed validation cutoff is reported separately.
 
 ## Dataset
 
